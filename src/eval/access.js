@@ -24,6 +24,7 @@ function parseBracket(p, target) {
     return optional(p, { kind: 'Index', target, key: from });
   }
   const to = p.at(']') ? null : p.parseQuery();
+  if (from === null && to === null) p.fail('Slice requires at least one bound');
   p.expect(']');
   return optional(p, { kind: 'Slice', target, from, to });
 }
